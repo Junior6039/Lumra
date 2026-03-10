@@ -1,0 +1,79 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/analyze/index",
+    "pages/portfolio/index",
+    "pages/learn/index",
+    "pages/plan/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "Lumra 摄影",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#7c3aed",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/analyze/index",
+        "text": "AI分析",
+        "iconPath": "images/tab_camera.png",
+        "selectedIconPath": "images/tab_camera_active.png"
+      },
+      {
+        "pagePath": "pages/portfolio/index",
+        "text": "作品集",
+        "iconPath": "images/tab_photo.png",
+        "selectedIconPath": "images/tab_photo_active.png"
+      },
+      {
+        "pagePath": "pages/learn/index",
+        "text": "知识库",
+        "iconPath": "images/tab_book.png",
+        "selectedIconPath": "images/tab_book_active.png"
+      },
+      {
+        "pagePath": "pages/plan/index",
+        "text": "成长计划",
+        "iconPath": "images/tab_plan.png",
+        "selectedIconPath": "images/tab_plan_active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-progress": "tdesign-miniprogram/progress/progress",
+    "t-badge": "tdesign-miniprogram/badge/badge",
+    "t-tabs": "tdesign-miniprogram/tabs/tabs",
+    "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-loading": "tdesign-miniprogram/loading/loading",
+    "t-toast": "tdesign-miniprogram/toast/toast",
+    "t-search": "tdesign-miniprogram/search/search",
+    "t-image": "tdesign-miniprogram/image/image",
+    "t-avatar": "tdesign-miniprogram/avatar/avatar",
+    "t-cell": "tdesign-miniprogram/cell/cell",
+    "t-cell-group": "tdesign-miniprogram/cell-group/cell-group",
+    "t-steps": "tdesign-miniprogram/steps/steps",
+    "t-step-item": "tdesign-miniprogram/step-item/step-item",
+    "t-popup": "tdesign-miniprogram/popup/popup",
+    "t-skeleton": "tdesign-miniprogram/skeleton/skeleton",
+    "t-swiper": "tdesign-miniprogram/swiper/swiper",
+    "t-grid": "tdesign-miniprogram/grid/grid",
+    "t-grid-item": "tdesign-miniprogram/grid-item/grid-item",
+    "t-upload": "tdesign-miniprogram/upload/upload"
+  },
+  "sitemapLocation": "sitemap.json"
+}

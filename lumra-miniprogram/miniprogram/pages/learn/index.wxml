@@ -1,0 +1,96 @@
+<!-- pages/learn/index.wxml -->
+<view class="page-wrap">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <t-search
+      placeholder="搜索教程、技巧关键词..."
+      value="{{searchVal}}"
+      bind:change="onSearchChange"
+      bind:clear="onSearchClear"
+      shape="round"
+    />
+  </view>
+
+  <scroll-view scroll-y class="scroll-wrap">
+    <view class="content-wrap">
+
+      <!-- 精选推荐（无搜索时） -->
+      <view wx:if="{{!searchVal}}" class="mb-24">
+        <view class="section-header">
+          <text class="section-title">🔥 精选推荐</text>
+        </view>
+        <scroll-view scroll-x class="featured-scroll">
+          <view class="featured-row">
+            <view wx:for="{{featuredList}}" wx:key="id" class="featured-card">
+              <image src="{{item.coverImage}}" class="featured-img" mode="aspectFill" />
+              <view class="featured-overlay">
+                <view class="tag-base {{item.diffClass}} mb-8">{{item.difficulty}}</view>
+                <text class="featured-title">{{item.title}}</text>
+                <view class="featured-meta">
+                  <text class="featured-meta-item">⏱ {{item.readTime}}</text>
+                  <text class="featured-meta-item">👁 {{item.viewsStr}}</text>
+                  <text class="featured-meta-item">❤️ {{item.likesStr}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 分类筛选 -->
+      <scroll-view scroll-x class="category-scroll mb-24">
+        <view class="category-row">
+          <view
+            wx:for="{{categories}}"
+            wx:key="key"
+            class="category-chip {{activeCategory === item.key ? 'category-chip-active' : ''}}"
+            bindtap="setCategory"
+            data-key="{{item.key}}"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 教程列表 -->
+      <view class="section-header mb-16">
+        <text class="section-title">{{activeCategory === 'all' ? '全部教程' : activeCategory}}</text>
+        <text class="section-count">{{filteredList.length}} 篇</text>
+      </view>
+
+      <view wx:if="{{filteredList.length}}">
+        <view wx:for="{{filteredList}}" wx:key="id" class="tutorial-card">
+          <view class="tutorial-img-wrap">
+            <image src="{{item.coverImage}}" class="tutorial-img" mode="aspectFill" />
+            <view class="tag-base {{item.diffClass}} tutorial-diff-badge">{{item.difficulty}}</view>
+            <view class="tutorial-time-badge">⏱ {{item.readTime}}</view>
+          </view>
+          <view class="tutorial-body">
+            <text class="tutorial-title">{{item.title}}</text>
+            <text class="tutorial-desc">{{item.desc}}</text>
+            <view class="tutorial-tags">
+              <view wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="tag-base tag-blue tutorial-tag">{{tag}}</view>
+            </view>
+            <view class="tutorial-footer">
+              <view class="tutorial-meta">
+                <text class="tutorial-meta-item">👁 {{item.viewsStr}}</text>
+                <text class="tutorial-meta-item">❤️ {{item.likesStr}}</text>
+              </view>
+              <view class="tutorial-read-btn">
+                <text>阅读 ›</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-wrap">
+        <text class="empty-icon">📚</text>
+        <text class="empty-text">暂无相关教程</text>
+      </view>
+
+    </view>
+  </scroll-view>
+
+</view>

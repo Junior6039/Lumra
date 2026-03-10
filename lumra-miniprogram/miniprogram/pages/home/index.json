@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "首页",
+  "navigationBarBackgroundColor": "#7c3aed",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f7f7f9",
+  "usingComponents": {
+    "t-avatar": "tdesign-miniprogram/avatar/avatar"
+  }
+}

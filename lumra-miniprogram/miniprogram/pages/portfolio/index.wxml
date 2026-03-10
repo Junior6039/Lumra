@@ -1,0 +1,123 @@
+<!-- pages/portfolio/index.wxml -->
+<view class="page-wrap">
+
+  <view class="nav-bar">
+    <text class="nav-title">我的作品集</text>
+    <text class="nav-sub">查看所有上传记录与评分历史</text>
+  </view>
+
+  <scroll-view scroll-y class="scroll-wrap">
+    <view class="content-wrap">
+
+      <!-- 统计 -->
+      <view class="stats-row">
+        <view class="stat-card">
+          <text class="stat-num purple">{{totalCount}}</text>
+          <text class="stat-label">总照片</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num {{avgScoreClass}}">{{avgScore}}</text>
+          <text class="stat-label">平均分</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num green">{{bestScore}}</text>
+          <text class="stat-label">最高分</text>
+        </view>
+      </view>
+
+      <!-- 进步说明 -->
+      <view class="progress-tip card">
+        <text class="progress-tip-icon">📈</text>
+        <view class="flex-1">
+          <text class="progress-tip-title">评分稳步提升中！</text>
+          <text class="progress-tip-sub">较第一张照片提升了 +{{scoreImprove}} 分，继续保持！</text>
+        </view>
+      </view>
+
+      <!-- Tab 筛选 -->
+      <view class="filter-tabs">
+        <view
+          wx:for="{{filterTabs}}"
+          wx:key="key"
+          class="filter-tab {{activeFilter === item.key ? 'filter-tab-active' : ''}}"
+          bindtap="setFilter"
+          data-key="{{item.key}}"
+        >
+          {{item.label}}（{{item.count}}）
+        </view>
+      </view>
+
+      <!-- 照片网格 -->
+      <view class="photo-grid">
+        <view
+          wx:for="{{filteredPhotos}}"
+          wx:key="id"
+          class="photo-card"
+          bindtap="showDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="photo-img-wrap">
+            <image src="{{item.imageUrl}}" class="photo-img" mode="aspectFill" />
+            <view class="photo-score-badge tag-base {{item.scoreTagClass}}">{{item.overallScore}}</view>
+          </view>
+          <view class="photo-info">
+            <text class="photo-category">{{item.category}}</text>
+            <text class="photo-date">{{item.uploadDate}}</text>
+            <view class="photo-bar-bg mt-8">
+              <view class="photo-bar-fill {{item.scoreClass}}" style="width:{{item.overallScore}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 详情弹窗 -->
+  <t-popup visible="{{detailVisible}}" placement="bottom" bind:visible-change="onPopupChange">
+    <view class="detail-sheet" wx:if="{{selectedPhoto}}">
+      <view class="detail-handle"></view>
+      <view class="detail-header">
+        <text class="detail-title">照片详情</text>
+        <text class="detail-close" bindtap="closeDetail">关闭</text>
+      </view>
+
+      <scroll-view scroll-y style="max-height: 70vh;">
+        <view class="detail-content">
+          <image src="{{selectedPhoto.imageUrl}}" class="detail-img" mode="aspectFill" />
+
+          <view class="flex items-center justify-between mt-16 mb-16">
+            <view>
+              <text class="text-base font-semibold">{{selectedPhoto.category}}</text>
+              <text class="text-xs text-muted mt-4" style="display:block">{{selectedPhoto.uploadDate}}</text>
+            </view>
+            <view class="score-big-wrap">
+              <text class="score-big {{selectedPhoto.scoreClass}}">{{selectedPhoto.overallScore}}</text>
+              <view class="tag-base {{selectedPhoto.scoreTagClass}}">{{selectedPhoto.scoreLabel}}</view>
+            </view>
+          </view>
+
+          <view class="dims-grid">
+            <view wx:for="{{selectedPhoto.dims}}" wx:key="label" class="dim-card">
+              <text class="dim-card-num {{item.scoreClass}}">{{item.value}}</text>
+              <text class="dim-card-label">{{item.label}}</text>
+            </view>
+          </view>
+
+          <view wx:if="{{selectedPhoto.issues.length}}" class="mt-24">
+            <text class="text-sm font-bold mb-12" style="display:block">发现的问题</text>
+            <view wx:for="{{selectedPhoto.issues}}" wx:key="index" class="issue-item issue-{{item.type}}">
+              <text class="issue-icon">{{item.type === 'error' ? '🔴' : item.type === 'warning' ? '🟡' : '🔵'}}</text>
+              <view class="flex-1">
+                <text class="issue-title">{{item.title}}</text>
+                <text class="issue-desc">{{item.desc}}</text>
+              </view>
+            </view>
+          </view>
+
+        </view>
+      </scroll-view>
+    </view>
+  </t-popup>
+
+</view>

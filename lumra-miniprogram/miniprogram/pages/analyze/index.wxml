@@ -1,0 +1,114 @@
+<!-- pages/analyze/index.wxml -->
+<view class="page-wrap">
+
+  <!-- 标题栏 -->
+  <view class="nav-bar">
+    <text class="nav-title">AI 照片分析</text>
+    <text class="nav-sub">上传照片，获得专业评分与改进建议</text>
+  </view>
+
+  <scroll-view scroll-y class="scroll-wrap">
+    <view class="content-wrap">
+
+      <!-- 上传区（无图时显示） -->
+      <view wx:if="{{!previewUrl && !analyzing}}" class="upload-zone" bindtap="chooseImage">
+        <view class="upload-icon-wrap">
+          <text class="upload-icon">📷</text>
+        </view>
+        <text class="upload-title">点击选择照片</text>
+        <text class="upload-sub">支持 JPG、PNG、HEIC，最大 20MB</text>
+        <view class="upload-btns">
+          <t-button theme="primary" size="small" shape="round" bind:tap="chooseImage">选择照片</t-button>
+          <t-button theme="default" size="small" shape="round" bind:tap="demoAnalysis">演示分析</t-button>
+        </view>
+      </view>
+
+      <!-- 预览 + 分析中 -->
+      <view wx:if="{{previewUrl}}" class="preview-card">
+        <view class="preview-img-wrap">
+          <image src="{{previewUrl}}" class="preview-img" mode="aspectFill" />
+          <view wx:if="{{analyzing}}" class="analyzing-overlay">
+            <view class="loading-spin"></view>
+            <text class="analyzing-text">AI 分析中...</text>
+            <view class="analyzing-bar-wrap">
+              <view class="analyzing-bar" style="width:{{analyzeProgress}}%"></view>
+            </view>
+            <text class="analyzing-hint">正在检测构图、曝光、色彩...</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分析结果 -->
+      <block wx:if="{{result && !analyzing}}">
+
+        <!-- 综合评分 -->
+        <view class="card score-card">
+          <view class="flex items-center gap-24">
+            <view class="score-circle">
+              <text class="score-num {{result.scoreClass}}">{{result.overallScore}}</text>
+              <text class="score-lbl">综合</text>
+            </view>
+            <view class="flex-1">
+              <view class="flex items-center gap-8 mb-8">
+                <text class="text-lg font-bold">综合评分</text>
+                <view class="tag-base {{result.scoreTagClass}}">{{result.scoreLabel}}</view>
+              </view>
+              <text class="text-sm text-muted">类别：{{result.category}}</text>
+              <text class="text-xs text-muted mt-8" style="display:block">发现 {{result.issues.length}} 个问题 · {{result.suggestions.length}} 条建议</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 维度评分 -->
+        <view class="card">
+          <text class="card-title">维度评分</text>
+          <view wx:for="{{result.dims}}" wx:key="label" class="dim-row">
+            <text class="dim-label">{{item.label}}</text>
+            <view class="dim-bar-bg">
+              <view class="dim-bar-fill {{item.scoreClass}}" style="width:{{item.value}}%"></view>
+            </view>
+            <text class="dim-score {{item.scoreClass}}">{{item.value}}</text>
+          </view>
+        </view>
+
+        <!-- 亮点 -->
+        <view wx:if="{{result.highlights.length}}" class="card">
+          <text class="card-title">✅ 做得好的地方</text>
+          <view wx:for="{{result.highlights}}" wx:key="index" class="highlight-item">
+            <text class="highlight-dot">✓</text>
+            <text class="highlight-text">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 问题 -->
+        <view wx:if="{{result.issues.length}}" class="card">
+          <text class="card-title">⚠️ 问题与改进</text>
+          <view wx:for="{{result.issues}}" wx:key="index" class="issue-item issue-{{item.type}}">
+            <text class="issue-icon">{{item.type === 'error' ? '🔴' : item.type === 'warning' ? '🟡' : '🔵'}}</text>
+            <view class="flex-1">
+              <text class="issue-title">{{item.title}}</text>
+              <text class="issue-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 建议 -->
+        <view class="card">
+          <text class="card-title">💡 AI 进阶建议</text>
+          <view wx:for="{{result.suggestions}}" wx:key="index" class="suggestion-item">
+            <view class="sug-num">{{index + 1}}</view>
+            <text class="sug-text">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-btns">
+          <t-button theme="default" size="medium" shape="round" style="flex:1" bind:tap="resetAnalyze">重新分析</t-button>
+          <t-button theme="primary" size="medium" shape="round" style="flex:1" bind:tap="chooseImage">上传新照片</t-button>
+        </view>
+
+      </block>
+
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,112 @@
+<!-- pages/home/index.wxml -->
+<scroll-view scroll-y class="page-wrap">
+
+  <!-- 顶部 Header -->
+  <view class="header">
+    <view class="header-top">
+      <view>
+        <text class="header-greeting">早上好 👋</text>
+        <text class="header-name">{{user.name}}</text>
+      </view>
+      <t-avatar size="64rpx" image="{{user.avatar}}" />
+    </view>
+
+    <!-- 等级卡 -->
+    <view class="level-card">
+      <view class="flex items-center justify-between mb-8">
+        <view class="flex items-center gap-8">
+          <text class="level-star">⭐</text>
+          <text class="level-name">{{user.level}}</text>
+        </view>
+        <text class="level-tip">{{user.levelProgress}}% → 下一级</text>
+      </view>
+      <view class="progress-bar-wrap">
+        <view class="progress-bar-fill" style="width:{{user.levelProgress}}%"></view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-num">{{user.totalPoints}}</text>
+          <text class="stat-label">总积分</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{user.photosUploaded}}</text>
+          <text class="stat-label">已上传</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{user.averageScore}}</text>
+          <text class="stat-label">平均分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-wrap">
+
+    <!-- 连续打卡 -->
+    <view class="streak-bar flex items-center gap-16">
+      <text class="streak-fire">🔥</text>
+      <view class="flex-1">
+        <text class="streak-title">连续打卡 {{user.streakDays}} 天！</text>
+        <text class="streak-sub">保持节奏，距离下一个成就还差 3 天</text>
+      </view>
+      <text class="streak-zap">⚡</text>
+    </view>
+
+    <!-- 今日任务 -->
+    <view class="card">
+      <view class="flex items-center justify-between mb-16">
+        <text class="card-title" style="margin-bottom:0">今日任务</text>
+        <view class="tag-base tag-purple">{{completedCount}}/{{tasks.length}} 完成</view>
+      </view>
+      <view class="task-progress mb-16">
+        <view class="task-progress-fill" style="width:{{taskProgress}}%"></view>
+      </view>
+      <view wx:for="{{tasks}}" wx:key="id" class="task-item {{item.completed ? 'task-done' : ''}}">
+        <text class="task-check">{{item.completed ? '✅' : '⭕'}}</text>
+        <view class="task-content">
+          <view class="flex items-center gap-8">
+            <text class="task-title {{item.completed ? 'task-title-done' : ''}}">{{item.title}}</text>
+            <view class="tag-base {{item.typeClass}}">{{item.type}}</view>
+          </view>
+          <text class="task-desc">{{item.desc}}</text>
+          <view class="flex items-center gap-8 mt-8">
+            <text class="task-points">⚡ +{{item.points}} 积分</text>
+            <text class="task-deadline">{{item.deadline}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 技能展示 -->
+    <view class="card">
+      <text class="card-title">技能评级</text>
+      <view class="skills-grid">
+        <view wx:for="{{user.skills}}" wx:key="name" class="skill-item">
+          <view class="skill-bar-bg">
+            <view class="skill-bar-fill" style="height:{{item.value * 1.2}}rpx; background:{{item.color}}"></view>
+          </view>
+          <view class="skill-score {{item.scoreClass}}">{{item.value}}</view>
+          <text class="skill-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 徽章 -->
+    <view class="card">
+      <view class="flex items-center justify-between mb-16">
+        <text class="card-title" style="margin-bottom:0">我的徽章</text>
+        <text class="text-xs text-muted">{{earnedCount}}/{{user.badges.length}} 已获得</text>
+      </view>
+      <view class="badges-grid">
+        <view wx:for="{{user.badges}}" wx:key="id" class="badge-item {{item.earned ? 'badge-earned' : 'badge-locked'}}">
+          <text class="badge-icon">{{item.icon}}</text>
+          <text class="badge-name">{{item.name}}</text>
+          <text class="badge-status">{{item.earned ? '🏆' : '🔒'}}</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

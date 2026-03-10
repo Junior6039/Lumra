@@ -1,0 +1,21 @@
+{
+  "appid": "your-appid-here",
+  "projectname": "Lumra 摄影学习",
+  "compileType": "miniprogram",
+  "libVersion": "3.3.4",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "miniprogramRoot": "miniprogram/",
+  "packNpmManually": true,
+  "packNpmRelationList": [
+    {
+      "packageJsonPath": "../package.json",
+      "miniprogramNpmDistDir": "./miniprogram/"
+    }
+  ]
+}

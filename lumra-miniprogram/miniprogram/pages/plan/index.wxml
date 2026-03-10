@@ -1,0 +1,114 @@
+<!-- pages/plan/index.wxml -->
+<scroll-view scroll-y class="page-wrap">
+
+  <!-- 标题 -->
+  <view class="nav-bar">
+    <text class="nav-title">个性化成长计划</text>
+    <text class="nav-sub">选择摄影方向，AI 为你定制专属学习路线</text>
+  </view>
+
+  <view class="content-wrap">
+
+    <!-- AI 推荐 Banner -->
+    <view class="ai-banner">
+      <text class="ai-banner-icon">✨</text>
+      <view class="flex-1">
+        <text class="ai-banner-title">AI 智能推荐</text>
+        <text class="ai-banner-sub">根据你的 48 张作品分析，人像摄影潜力最高，推荐优先学习</text>
+      </view>
+    </view>
+
+    <!-- 方向选择 -->
+    <view class="card">
+      <text class="card-title">选择学习方向</text>
+      <text class="card-sub">可多选，系统将整合为综合成长计划</text>
+      <view class="category-grid">
+        <view
+          wx:for="{{categoryItems}}"
+          wx:key="name"
+          class="cat-item {{item.selected ? 'cat-item-active' : ''}}"
+          bindtap="toggleCategory"
+          data-name="{{item.name}}"
+        >
+          <text class="cat-emoji">{{item.emoji}}</text>
+          <text class="cat-name">{{item.shortName}}</text>
+          <text wx:if="{{item.selected}}" class="cat-check">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学习路线 -->
+    <view class="mb-16">
+      <view class="section-header mb-16">
+        <text class="section-title">我的学习路线</text>
+        <text class="section-count">{{activePaths.length}} 个课程</text>
+      </view>
+
+      <view wx:if="{{activePaths.length}}">
+        <view wx:for="{{activePaths}}" wx:key="id" class="path-card">
+          <view class="path-img-wrap">
+            <image src="{{item.coverImage}}" class="path-img" mode="aspectFill" />
+            <view class="path-overlay">
+              <text class="path-title-on-img">{{item.title}}</text>
+            </view>
+            <view class="tag-base {{item.diffClass}} path-diff-badge">{{item.difficulty}}</view>
+            <view wx:if="{{item.completedLessons > 0}}" class="path-active-badge">进行中</view>
+          </view>
+          <view class="path-body">
+            <text class="path-desc">{{item.desc}}</text>
+            <view class="path-tags">
+              <view wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="tag-base tag-blue path-tag">{{tag}}</view>
+            </view>
+            <view class="path-meta">
+              <text class="path-meta-item">📚 {{item.totalLessons}} 课时</text>
+              <text class="path-meta-item">⏰ {{item.estimatedDays}} 天</text>
+              <text class="path-progress-pct">{{item.pct}}% 完成</text>
+            </view>
+            <view class="path-progress-bar mb-16">
+              <view class="path-progress-fill" style="width:{{item.pct}}%"></view>
+            </view>
+            <t-button
+              theme="{{item.pct > 0 ? 'primary' : 'default'}}"
+              size="small"
+              shape="round"
+              style="width:100%"
+            >{{item.pct > 0 ? '▶ 继续学习' : '▶ 开始学习'}}</t-button>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-wrap">
+        <text class="empty-icon">📖</text>
+        <text class="empty-text">请选择感兴趣的摄影方向</text>
+      </view>
+    </view>
+
+    <!-- 路线图 -->
+    <view class="card">
+      <view class="flex items-center justify-between mb-16">
+        <text class="card-title" style="margin-bottom:0">人像摄影路线图</text>
+        <text class="roadmap-toggle" bindtap="toggleRoadmap">{{showRoadmap ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+
+      <view wx:if="{{showRoadmap}}" class="roadmap">
+        <view wx:for="{{roadmapSteps}}" wx:key="title" class="roadmap-step">
+          <view class="roadmap-left">
+            <view class="roadmap-dot {{item.status}}">
+              <text class="roadmap-dot-icon">{{item.dotIcon}}</text>
+            </view>
+            <view wx:if="{{index < roadmapSteps.length - 1}}" class="roadmap-line {{item.status === 'completed' ? 'line-done' : ''}}"></view>
+          </view>
+          <view class="roadmap-right {{item.status === 'locked' ? 'roadmap-locked' : ''}}">
+            <view class="flex items-center gap-8 mb-4">
+              <text class="roadmap-step-title {{item.status === 'current' ? 'roadmap-step-current' : ''}}">{{item.title}}</text>
+              <view wx:if="{{item.status === 'current'}}" class="tag-base tag-purple roadmap-badge">进行中</view>
+            </view>
+            <text class="roadmap-step-desc">{{item.desc}}</text>
+            <text class="roadmap-step-lessons">{{item.lessons}} 课时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
